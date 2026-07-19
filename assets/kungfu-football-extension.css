@@ -1,0 +1,375 @@
+/* Generated layout extension for Codex Dream Skin macOS runtime.
+   Scoped by the theme name variable that the upstream renderer writes on html. */
+
+html.codex-dream-skin[style*="功夫女足"] {
+  --ds-bg: #fff6da;
+  --ds-panel: #fffdf2;
+  --ds-panel-2: #e9f0cf;
+  --ds-green: #e2a837;
+  --ds-lime: #ffd36e;
+  --ds-cyan: #2f8f67;
+  --ds-purple: #2d4776;
+  --ds-text: #3c3322;
+  --ds-muted: #766a50;
+  --ds-line: rgba(166, 126, 44, .32);
+  --ds-bg-rgb: 255 246 218;
+  --ds-panel-rgb: 255 253 242;
+  --ds-panel-2-rgb: 233 240 207;
+  --ds-accent-rgb: 226 168 55;
+  --ds-accent-alt-rgb: 255 211 110;
+  --ds-secondary-rgb: 47 143 103;
+  --ds-highlight-rgb: 45 71 118;
+  --ds-text-rgb: 60 51 34;
+  --ds-muted-rgb: 118 106 80;
+  --ds-hero-scrim: linear-gradient(90deg,
+    rgb(var(--ds-text-rgb) / .94) 0%,
+    rgb(var(--ds-highlight-rgb) / .82) 36%,
+    rgb(var(--ds-accent-rgb) / .44) 58%,
+    rgb(var(--ds-bg-rgb) / .10) 74%,
+    transparent 100%);
+  --ds-task-shade: linear-gradient(90deg,
+    rgb(var(--ds-text-rgb) / .70) 0%,
+    rgb(var(--ds-highlight-rgb) / .46) 45%,
+    rgb(var(--ds-bg-rgb) / .16) 100%);
+  --ds-task-fade: linear-gradient(180deg,
+    rgb(var(--ds-bg-rgb) / .05) 0%,
+    rgb(var(--ds-bg-rgb) / .18) 34%,
+    rgb(var(--ds-bg-rgb) / .84) 72%,
+    rgb(var(--ds-bg-rgb)) 100%);
+  --ds-immersive-composer-solid: rgb(var(--ds-panel-rgb) / .94);
+  --ds-immersive-line: rgb(var(--ds-line-rgb, var(--ds-accent-rgb)) / .34);
+}
+
+html.codex-dream-skin[style*="功夫女足"] body {
+  background:
+    linear-gradient(180deg, #fff6da 0%, #fffdf2 54%, #fff6da 100%) !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"] aside.app-shell-left-panel {
+  background:
+    linear-gradient(90deg, rgb(var(--ds-panel-rgb) / .98), rgb(var(--ds-panel-2-rgb) / .92)) !important;
+  border-right: 1px solid rgb(var(--ds-accent-rgb) / .22) !important;
+  box-shadow: inset -1px 0 rgb(255 255 255 / .72) !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"] main.main-surface {
+  background: transparent !important;
+  border-color: rgb(var(--ds-accent-rgb) / .24) !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"] main.main-surface > header.app-header-tint {
+  background:
+    linear-gradient(90deg, rgb(var(--ds-bg-rgb) / .96), rgb(var(--ds-accent-alt-rgb) / .42), rgb(var(--ds-secondary-rgb) / .32)) !important;
+  border-bottom: 1px solid rgb(var(--ds-accent-rgb) / .28) !important;
+  box-shadow: 0 1px 14px rgb(var(--ds-text-rgb) / .10) !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"]
+  main.main-surface:not(.dream-skin-home-shell) > header.app-header-tint > :first-child:has(> svg):has(> :is(span, div, p)),
+html.codex-dream-skin[style*="功夫女足"]
+  main.main-surface:not(.dream-skin-home-shell) > header.app-header-tint > :first-child > :first-child:has(svg) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"] #codex-dream-skin-chrome {
+  border-radius: 0 !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"]
+  #codex-dream-skin-chrome .dream-skin-brand,
+html.codex-dream-skin[style*="功夫女足"]
+  #codex-dream-skin-chrome.dream-skin-home-shell .dream-skin-brand {
+  display: flex !important;
+  left: 22px !important;
+  top: 3px !important;
+  height: 43px !important;
+  gap: 11px !important;
+  color: #3c3322 !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"] .dream-skin-portal-mark {
+  width: 36px !important;
+  height: 32px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #3c3322 !important;
+  font-size: 0 !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"] .dream-skin-portal-mark::before {
+  content: "⚽";
+  font-size: 22px;
+  line-height: 1;
+  transform: rotate(-12deg);
+  filter: drop-shadow(0 1px 0 rgb(255 255 255 / .68));
+}
+
+html.codex-dream-skin[style*="功夫女足"] .dream-skin-brand b {
+  color: #3c3322 !important;
+  font-size: 16px !important;
+  line-height: 1.05 !important;
+  font-weight: 850 !important;
+  letter-spacing: 0 !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"] .dream-skin-brand small {
+  display: block !important;
+  margin-top: 4px !important;
+  color: rgb(var(--ds-muted-rgb) / .76) !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: uppercase !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"] .dream-skin-status {
+  display: flex !important;
+  right: 104px !important;
+  top: 14px !important;
+  color: #3c3322 !important;
+  font: 800 14px/1 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", sans-serif !important;
+  letter-spacing: 0 !important;
+  text-shadow: 0 1px rgb(255 255 255 / .62);
+}
+
+html.codex-dream-skin[style*="功夫女足"] .dream-skin-status i {
+  width: 0 !important;
+  height: 0 !important;
+  box-shadow: none !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"] .dream-skin-status i::before {
+  content: "🔥";
+  display: block;
+  transform: translate(-17px, -7px);
+  font-size: 13px;
+}
+
+html.codex-dream-skin[style*="功夫女足"] .dream-skin-home {
+  --thread-content-max-width: min(1220px, calc(100cqw - 52px)) !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"] .dream-skin-home > div:first-child {
+  padding-top: 24px !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"]
+  .dream-skin-home > div:first-child > div:first-child {
+  flex: 0 0 clamp(352px, 35cqw, 452px) !important;
+  min-height: clamp(352px, 35cqw, 452px) !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"]
+  .dream-skin-home > div:first-child > div:first-child > div:first-child {
+  width: calc(100% - 52px) !important;
+  max-width: 1220px !important;
+  height: clamp(226px, 23cqw, 318px) !important;
+  min-height: 226px !important;
+  overflow: visible !important;
+  border: 2px solid rgb(var(--ds-accent-rgb) / .55) !important;
+  border-radius: 24px !important;
+  background-color: #e9f0cf !important;
+  background-position: 77% 84% !important;
+  box-shadow:
+    0 16px 34px rgb(var(--ds-text-rgb) / .17),
+    inset 0 1px rgb(255 255 255 / .68) !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"]
+  .dream-skin-home > div:first-child > div:first-child > div:first-child::before {
+  width: 68% !important;
+  border-radius: 22px 0 0 22px !important;
+  background: var(--ds-hero-scrim) !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"]
+  .dream-skin-home > div:first-child > div:first-child > div:first-child::after {
+  content: "";
+  position: absolute;
+  left: 40px;
+  top: 26px;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 38% 36%, #fff9d6 0 18%, #ffd36e 19% 64%, #e2a837 65% 100%);
+  box-shadow: 0 0 0 4px rgb(var(--ds-accent-rgb) / .12);
+}
+
+html.codex-dream-skin[style*="功夫女足"]
+  .dream-skin-home > div:first-child > div:first-child > div:first-child > div:first-child {
+  padding: 0 48px !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"]
+  .dream-skin-home > div:first-child > div:first-child > div:first-child > div:first-child > div:first-child {
+  width: min(42%, 520px) !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"] .dream-skin-home [data-feature="game-source"] {
+  color: #fffaf0 !important;
+  font-size: clamp(22px, 2.15vw, 32px) !important;
+  line-height: 1.28 !important;
+  font-weight: 850 !important;
+  text-shadow: 0 2px 8px rgb(0 0 0 / .36) !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"] .dream-skin-home [data-feature="game-source"]::after {
+  color: rgb(255 250 240 / .88) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  text-shadow: 0 2px 7px rgb(0 0 0 / .30) !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"] .dream-skin-home .group\/home-suggestions button {
+  min-height: 132px !important;
+  border: 1px solid rgb(var(--ds-accent-rgb) / .38) !important;
+  border-radius: 20px !important;
+  background:
+    linear-gradient(180deg, rgb(var(--ds-panel-rgb) / .96), rgb(var(--ds-bg-rgb) / .90)) !important;
+  box-shadow:
+    0 10px 24px rgb(var(--ds-text-rgb) / .10),
+    inset 0 1px rgb(255 255 255 / .80) !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"]
+  .dream-skin-home .group\/home-suggestions button > span:first-child > span:first-child {
+  width: 48px !important;
+  height: 48px !important;
+  border: 0 !important;
+  color: #fff7df !important;
+  background:
+    radial-gradient(circle at 36% 32%, #ffd36e 0 18%, #e2a837 19% 70%, #2d4776 100%) !important;
+  box-shadow:
+    0 0 0 8px rgb(var(--ds-accent-rgb) / .11),
+    0 9px 20px rgb(var(--ds-highlight-rgb) / .22) !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"] .dream-skin-home .group\/home-suggestions button svg {
+  color: #fff7df !important;
+  stroke-width: 2.2 !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"] .dream-skin-home-utility,
+html.codex-dream-skin[style*="功夫女足"]
+  .dream-skin-home:has(.dream-skin-home-utility) .composer-surface-chrome {
+  background: rgb(var(--ds-panel-rgb) / .94) !important;
+  backdrop-filter: blur(14px) saturate(108%) !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"] .dream-skin-home-utility {
+  position: relative !important;
+  border: 1px solid rgb(var(--ds-accent-rgb) / .30) !important;
+  border-bottom: 0 !important;
+  box-shadow:
+    inset 1px 0 rgb(var(--ds-accent-rgb) / .18),
+    inset -1px 0 rgb(var(--ds-accent-rgb) / .18),
+    inset 0 1px rgb(255 255 255 / .86) !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"]
+  .dream-skin-home div:has(> .horizontal-scroll-fade-mask .group\/project-selector)::before {
+  content: "⚽  功夫女足热身中";
+  left: 16px !important;
+  top: 7px !important;
+  color: #3c3322 !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0 !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"]
+  .dream-skin-home div:has(> .horizontal-scroll-fade-mask .group\/project-selector)::after {
+  content: "🥅";
+  position: absolute;
+  right: 18px;
+  top: 6px;
+  z-index: 2;
+  font-size: 14px;
+  line-height: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 0 rgb(255 255 255 / .62));
+}
+
+html.codex-dream-skin[style*="功夫女足"]
+  .dream-skin-home:has(.dream-skin-home-utility) .composer-surface-chrome {
+  border-radius: 0 0 24px 24px !important;
+  box-shadow:
+    0 12px 30px rgb(var(--ds-text-rgb) / .13),
+    inset 1px 0 rgb(var(--ds-accent-rgb) / .18),
+    inset -1px 0 rgb(var(--ds-accent-rgb) / .18),
+    inset 0 -1px rgb(var(--ds-accent-rgb) / .18) !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"]
+  .dream-skin-home:has(.dream-skin-home-utility) .composer-surface-chrome::after {
+  content: "";
+  position: absolute;
+  right: -28px;
+  top: -74px;
+  z-index: 2;
+  width: 118px;
+  height: 118px;
+  border: 7px solid rgb(var(--ds-panel-rgb) / .96);
+  border-radius: 50%;
+  pointer-events: none;
+  background-color: #e9f0cf;
+  background-image: url("kungfu-football-icon.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  box-shadow:
+    0 14px 30px rgb(var(--ds-text-rgb) / .18),
+    inset 0 0 0 1px rgb(var(--ds-accent-rgb) / .26);
+}
+
+html.codex-dream-skin[style*="功夫女足"] button[class~="bg-token-foreground"] {
+  background: #ffd36e !important;
+  color: #fff8e7 !important;
+}
+
+@media (max-width: 1120px) {
+  html.codex-dream-skin[style*="功夫女足"] .dream-skin-status {
+    display: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  html.codex-dream-skin[style*="功夫女足"] .dream-skin-brand b {
+    font-size: 13px !important;
+  }
+
+  html.codex-dream-skin[style*="功夫女足"] .dream-skin-brand small {
+    font-size: 8px !important;
+  }
+
+  html.codex-dream-skin[style*="功夫女足"]
+    .dream-skin-home > div:first-child > div:first-child > div:first-child {
+    height: 220px !important;
+  }
+
+  html.codex-dream-skin[style*="功夫女足"]
+    .dream-skin-home > div:first-child > div:first-child > div:first-child > div:first-child {
+    padding: 0 30px !important;
+  }
+
+  html.codex-dream-skin[style*="功夫女足"]
+    .dream-skin-home > div:first-child > div:first-child > div:first-child > div:first-child > div:first-child {
+    width: min(55%, 420px) !important;
+  }
+
+  html.codex-dream-skin[style*="功夫女足"] .dream-skin-home [data-feature="game-source"] {
+    font-size: 20px !important;
+  }
+
+  html.codex-dream-skin[style*="功夫女足"]
+    .dream-skin-home:has(.dream-skin-home-utility) .composer-surface-chrome::after {
+    display: none !important;
+  }
+}

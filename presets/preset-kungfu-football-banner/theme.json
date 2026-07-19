@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "preset-kungfu-football-banner",
+  "name": "功夫女足 · 今日开踢",
+  "brandSubtitle": "KUNGFU · FOOTBALL · DREAM",
+  "tagline": "做人如果没有梦想，跟咸鱼有什么分别",
+  "projectPrefix": "选择项目 · ",
+  "projectLabel": "◉  选择项目",
+  "statusText": "状态满满",
+  "quote": "开球前，先把梦想踢进现实",
+  "image": "background.jpg",
+  "appearance": "auto",
+  "art": {
+    "focusX": 0.76,
+    "focusY": 0.82,
+    "safeArea": "left",
+    "taskMode": "banner"
+  },
+  "colors": {
+    "background": "#fff6da",
+    "panel": "#fffdf2",
+    "panelAlt": "#e9f0cf",
+    "accent": "#e2a837",
+    "accentAlt": "#ffd36e",
+    "secondary": "#2f8f67",
+    "highlight": "#2d4776",
+    "text": "#3c3322",
+    "muted": "#766a50",
+    "line": "rgba(166, 126, 44, .32)"
+  }
+}

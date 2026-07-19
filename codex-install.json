@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "packageType": "codex-dream-skin-theme",
+  "version": "0.1.0",
+  "repository": "https://github.com/mcgfdata/codex-skin-kungfu-football",
+  "author": {
+    "name": "终端极客",
+    "github": "mcgfdata"
+  },
+  "theme": {
+    "id": "preset-kungfu-football-banner",
+    "name": "功夫女足 · 今日开踢",
+    "presetDirectory": "presets/preset-kungfu-football-banner"
+  },
+  "themes": [
+    {
+      "id": "preset-kungfu-football-banner",
+      "name": "功夫女足 · 今日开踢",
+      "presetDirectory": "presets/preset-kungfu-football-banner",
+      "default": true
+    },
+    {
+      "id": "preset-kungfu-football",
+      "name": "功夫女足",
+      "presetDirectory": "presets/preset-kungfu-football",
+      "default": false
+    }
+  ],
+  "selection": {
+    "defaultThemeId": "preset-kungfu-football-banner",
+    "surface": "Codex Dream Skin 已保存的主题"
+  },
+  "runtime": {
+    "required": true,
+    "repository": "https://github.com/Fei-Away/Codex-Dream-Skin",
+    "schemaVersion": 1,
+    "validatedVersion": "1.2.0"
+  },
+  "bootstrap": {
+    "triggerPrompt": "帮我设置 Codex 皮肤 mcgfdata/codex-skin-kungfu-football，作者是终端极客",
+    "skillName": "codex-skin-kungfu-football",
+    "systemSkill": "skill-installer",
+    "repositoryPath": "skills/codex-skin-kungfu-football",
+    "continueInCurrentTask": true,
+    "archiveFallback": "https://github.com/mcgfdata/codex-skin-kungfu-football/archive/refs/heads/main.zip"
+  },
+  "dependencies": {
+    "automaticallyInstalled": {
+      "macos": [
+        "Codex Dream Skin runtime"
+      ],
+      "windows": [
+        "Node.js 22",
+        "Codex Dream Skin runtime"
+      ]
+    },
+    "systemProvided": {
+      "macos": [
+        "curl",
+        "ditto"
+      ],
+      "windows": [
+        "Windows PowerShell 5.1 or newer",
+        "Expand-Archive"
+      ]
+    },
+    "userProvided": [
+      "Official Codex Desktop",
+      "HTTPS network access"
+    ],
+    "rebuildOnly": [
+      "Python 3.9 or newer",
+      "Pillow 11.3.0"
+    ],
+    "gitRequired": false,
+    "administratorRequired": false
+  },
+  "platforms": {
+    "macos": {
+      "detectRuntime": "~/.codex/codex-dream-skin-studio/scripts/switch-theme-macos.sh",
+      "detectRuntimeMarker": "~/Library/Application Support/CodexDreamSkinStudio/theme-backup.json",
+      "installCommand": "./scripts/install-theme-macos.sh",
+      "installOnlyCommand": "./scripts/install-theme-macos.sh --no-apply",
+      "fullSetupCommand": "./Setup.command",
+      "safeSetupCommand": "./scripts/setup-skin-macos.sh --no-apply",
+      "automaticResumeAfterQuit": true,
+      "restartPolicy": "one-confirmation-auto-restart",
+      "themeDirectory": "~/Library/Application Support/CodexDreamSkinStudio/themes/preset-kungfu-football-banner",
+      "themeDirectories": [
+        "~/Library/Application Support/CodexDreamSkinStudio/themes/preset-kungfu-football-banner",
+        "~/Library/Application Support/CodexDreamSkinStudio/themes/preset-kungfu-football"
+      ]
+    },
+    "windows": {
+      "detectRuntime": "%LOCALAPPDATA%\\CodexDreamSkin\\engine\\scripts\\theme-windows.ps1",
+      "detectRuntimeMarker": "%LOCALAPPDATA%\\CodexDreamSkin\\config.before-dream-skin.toml.appearance.json",
+      "installCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\Install.ps1",
+      "installOnlyCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\Install.ps1 -NoApply",
+      "fullSetupCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\Setup.ps1",
+      "themeDirectory": "%LOCALAPPDATA%\\CodexDreamSkin\\themes\\preset-kungfu-football-banner",
+      "themeDirectories": [
+        "%LOCALAPPDATA%\\CodexDreamSkin\\themes\\preset-kungfu-football-banner",
+        "%LOCALAPPDATA%\\CodexDreamSkin\\themes\\preset-kungfu-football"
+      ]
+    }
+  },
+  "artwork": {
+    "sourceCount": 2,
+    "source": "source/banner.png",
+    "icon": "source/icon.jpg",
+    "license": "CC-BY-4.0",
+    "attribution": "功夫女足主题作者：终端极客"
+  }
+}
