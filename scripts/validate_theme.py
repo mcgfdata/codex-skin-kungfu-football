@@ -170,6 +170,8 @@ def validate_install_manifest() -> None:
 
     macos_setup = (ROOT / "scripts" / "setup-skin-macos.sh").read_text(encoding="utf-8")
     macos_finish = (ROOT / "scripts" / "finish-setup-macos.sh").read_text(encoding="utf-8")
+    extension_css = (ROOT / "assets" / "kungfu-football-extension.css").read_text(encoding="utf-8")
+    runtime_extension = (ROOT / "scripts" / "apply-runtime-extension-macos.sh").read_text(encoding="utf-8")
     windows_setup = (ROOT / "Setup.ps1").read_text(encoding="utf-8")
     if "git clone" in macos_setup or "git.exe" in windows_setup:
         fail("full setup must not require Git")
@@ -185,6 +187,21 @@ def validate_install_manifest() -> None:
         fail("macOS setup must stage the runtime style extension and icon")
     if "apply-runtime-extension-macos.sh" not in (ROOT / "scripts" / "install-theme-macos.sh").read_text(encoding="utf-8"):
         fail("macOS theme installation must apply the runtime style extension")
+    if not re.search(
+        r"#codex-dream-skin-chrome:not\(\.dream-skin-home-shell\)\s+\.dream-skin-brand",
+        extension_css,
+    ):
+        fail("task pages must hide the custom skin brand to avoid title duplication")
+    if (
+        "__KUNGFU_FOOTBALL_ICON_DATA_URI__" not in extension_css
+        or 'background-image: url("kungfu-football-icon.jpg")' in extension_css
+    ):
+        fail("composer ornament must use the install-time icon data URI placeholder")
+    if (
+        "data:image/jpeg;base64,$icon_base64" not in runtime_extension
+        or "__KUNGFU_FOOTBALL_ICON_DATA_URI__" not in runtime_extension
+    ):
+        fail("macOS runtime extension must embed assets/icon.jpg as a data URI")
     if "stop_codex true" not in macos_finish or "--no-launch" not in macos_finish:
         fail("macOS deferred setup must reuse the upstream safe restart workflow")
     if "launchctl remove" not in macos_finish:

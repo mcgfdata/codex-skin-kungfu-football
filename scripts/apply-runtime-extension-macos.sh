@@ -30,6 +30,11 @@ assert_no_symlink_components() {
 assert_no_symlink_components "$RUNTIME_CSS"
 assert_no_symlink_components "$RUNTIME_ICON"
 
+icon_base64="$(/usr/bin/base64 < "$EXTENSION_ICON" | /usr/bin/tr -d '\n')" \
+  || fail "无法编码输入框图标"
+[ -n "$icon_base64" ] || fail "输入框图标编码为空"
+icon_data_uri="data:image/jpeg;base64,$icon_base64"
+
 temporary="$(/usr/bin/mktemp "${TMPDIR:-/tmp}/kungfufootball-css.XXXXXX")"
 cleanup() {
   /bin/rm -f "$temporary"
@@ -49,7 +54,7 @@ trap cleanup EXIT
 
 {
   /usr/bin/printf '%s\n' "$START_MARKER"
-  /bin/cat "$EXTENSION_CSS"
+  /usr/bin/sed "s|__KUNGFU_FOOTBALL_ICON_DATA_URI__|$icon_data_uri|g" "$EXTENSION_CSS"
   /usr/bin/printf '%s\n' "$END_MARKER"
 } >> "$temporary"
 

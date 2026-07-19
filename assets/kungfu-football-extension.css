@@ -77,8 +77,6 @@ html.codex-dream-skin[style*="功夫女足"] #codex-dream-skin-chrome {
 }
 
 html.codex-dream-skin[style*="功夫女足"]
-  #codex-dream-skin-chrome .dream-skin-brand,
-html.codex-dream-skin[style*="功夫女足"]
   #codex-dream-skin-chrome.dream-skin-home-shell .dream-skin-brand {
   display: flex !important;
   left: 22px !important;
@@ -86,6 +84,11 @@ html.codex-dream-skin[style*="功夫女足"]
   height: 43px !important;
   gap: 11px !important;
   color: #3c3322 !important;
+}
+
+html.codex-dream-skin[style*="功夫女足"]
+  #codex-dream-skin-chrome:not(.dream-skin-home-shell) .dream-skin-brand {
+  display: none !important;
 }
 
 html.codex-dream-skin[style*="功夫女足"] .dream-skin-portal-mark {
@@ -320,7 +323,7 @@ html.codex-dream-skin[style*="功夫女足"]
   border-radius: 50%;
   pointer-events: none;
   background-color: #e9f0cf;
-  background-image: url("kungfu-football-icon.jpg");
+  background-image: url("__KUNGFU_FOOTBALL_ICON_DATA_URI__");
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
