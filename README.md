@@ -20,7 +20,7 @@
 帮我设置 Codex 皮肤 mcgfdata/codex-skin-kungfu-football，作者是终端极客
 ```
 
-用户只需发送上面这一句。仓库内部规则要求 Codex 在本地 Skill 缺失时自动自举
+用户只需发送上面这一句。Codex 会根据仓库内的设置说明，在本地 Skill 缺失时自动准备
 [`skills/codex-skin-kungfu-football`](./skills/codex-skin-kungfu-football/SKILL.md)，并在同一个任务中继续运行。
 
 ### macOS 一键完成
