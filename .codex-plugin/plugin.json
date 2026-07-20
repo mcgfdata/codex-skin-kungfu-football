@@ -1,6 +1,6 @@
 {
   "name": "codex-skin-kungfu-football",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A two-layout Codex Dream Skin theme package inspired by kungfu football energy.",
   "author": {
     "name": "终端极客",
@@ -22,7 +22,7 @@
   "interface": {
     "displayName": "功夫女足 Codex 皮肤",
     "shortDescription": "自动设置并应用终端极客制作的功夫女足双布局主题",
-    "longDescription": "检测 Codex Dream Skin 基础运行时，准备两套可切换的功夫女足样式，并自动应用“功夫女足 · 今日开踢”。",
+    "longDescription": "检测或复用 Codex Dream Skin 基础运行时，准备两套可切换的功夫女足样式，并通过一次确认和自动重启应用“功夫女足 · 今日开踢”。",
     "developerName": "终端极客",
     "category": "Developer Tools",
     "capabilities": [

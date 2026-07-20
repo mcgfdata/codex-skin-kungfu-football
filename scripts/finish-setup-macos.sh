@@ -5,6 +5,7 @@ set -Eeuo pipefail
 PUBLIC_NAME='功夫女足'
 DRY_RUN="false"
 VALIDATE_ONLY="false"
+EXISTING_RUNTIME="false"
 PENDING_ROOT=""
 SETUP_STATE_ROOT=""
 PROJECT_COPY=""
@@ -54,6 +55,9 @@ if [ "${1:-}" = "--dry-run" ]; then
 elif [ "${1:-}" = "--validate-pending" ]; then
   VALIDATE_ONLY="true"
   shift
+elif [ "${1:-}" = "--existing-runtime" ]; then
+  EXISTING_RUNTIME="true"
+  shift
 fi
 PENDING_ROOT="${1:-}"
 JOB_LABEL="${2:-}"
@@ -86,7 +90,6 @@ case "$pending_real/" in
 esac
 PENDING_ROOT="$pending_real"
 PROJECT_COPY="$PENDING_ROOT/project"
-UPSTREAM_ARCHIVE="$PENDING_ROOT/Codex-Dream-Skin.zip"
 UPSTREAM_EXTRACT="$PENDING_ROOT/upstream"
 [ "$VALIDATE_ONLY" = "true" ] || trap 'finish "$?"' EXIT
 
@@ -94,10 +97,14 @@ for required in \
   "$PROJECT_COPY/assets/kungfu-football-extension.css" \
   "$PROJECT_COPY/assets/icon.jpg" \
   "$PROJECT_COPY/scripts/apply-runtime-extension-macos.sh" \
-  "$PROJECT_COPY/scripts/install-theme-macos.sh" \
-  "$UPSTREAM_ARCHIVE"; do
+  "$PROJECT_COPY/scripts/install-theme-macos.sh"; do
   [ -f "$required" ] && [ ! -L "$required" ] || fail "一次性设置文件缺失或不安全: $required"
 done
+if [ "$EXISTING_RUNTIME" != "true" ]; then
+  UPSTREAM_ARCHIVE="$PENDING_ROOT/Codex-Dream-Skin.zip"
+  [ -f "$UPSTREAM_ARCHIVE" ] && [ ! -L "$UPSTREAM_ARCHIVE" ] \
+    || fail "一次性设置文件缺失或不安全: $UPSTREAM_ARCHIVE"
+fi
 for preset_id in "${PRESET_IDS[@]}"; do
   for required in \
     "$PROJECT_COPY/presets/$preset_id/background.jpg" \
@@ -111,18 +118,26 @@ if [ "$VALIDATE_ONLY" = "true" ]; then
 fi
 
 /bin/sleep 8
-/bin/mkdir -p "$UPSTREAM_EXTRACT"
-/usr/bin/ditto -x -k "$UPSTREAM_ARCHIVE" "$UPSTREAM_EXTRACT"
-UPSTREAM_MACOS="$UPSTREAM_EXTRACT/Codex-Dream-Skin-main/macos"
-COMMON="$UPSTREAM_MACOS/scripts/common-macos.sh"
-RUNTIME_INSTALLER="$UPSTREAM_MACOS/scripts/install-dream-skin-macos.sh"
-[ -f "$COMMON" ] && [ -f "$RUNTIME_INSTALLER" ] || fail "官方基础运行时文件缺失"
+if [ "$EXISTING_RUNTIME" = "true" ]; then
+  COMMON="$HOME/.codex/codex-dream-skin-studio/scripts/common-macos.sh"
+  RUNTIME_INSTALLER=""
+else
+  /bin/mkdir -p "$UPSTREAM_EXTRACT"
+  /usr/bin/ditto -x -k "$UPSTREAM_ARCHIVE" "$UPSTREAM_EXTRACT"
+  UPSTREAM_MACOS="$UPSTREAM_EXTRACT/Codex-Dream-Skin-main/macos"
+  COMMON="$UPSTREAM_MACOS/scripts/common-macos.sh"
+  RUNTIME_INSTALLER="$UPSTREAM_MACOS/scripts/install-dream-skin-macos.sh"
+  [ -f "$RUNTIME_INSTALLER" ] || fail "官方基础运行时设置器缺失"
+fi
+[ -f "$COMMON" ] || fail "官方基础运行时文件缺失"
 
 . "$COMMON"
 discover_codex_app
 notify "Codex 将自动重启一次以完成功夫女足设置。"
 stop_codex true
-/bin/bash "$RUNTIME_INSTALLER" --no-launch
+if [ -n "$RUNTIME_INSTALLER" ]; then
+  /bin/bash "$RUNTIME_INSTALLER" --no-launch
+fi
 /bin/bash "$PROJECT_COPY/scripts/install-theme-macos.sh" --no-apply
 BASE_SWITCH="$HOME/.codex/codex-dream-skin-studio/scripts/switch-theme-macos.sh"
 [ -x "$BASE_SWITCH" ] || fail "官方主题切换入口缺失"

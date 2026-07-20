@@ -25,8 +25,11 @@
 
 ### macOS 一键完成
 
-首次设置时只需在系统弹窗点击一次「继续设置」。之后 Codex 会自动退出一次，后台按照官方
-Dream Skin 模板完成基础配置、应用主题并重新打开；用户不需要打开终端、复制路径或在退出后执行命令。
+首次设置时只需在系统弹窗点击一次「继续设置」。之后 Codex 会自动退出一次，后台完成基础配置、
+应用主题并重新打开；用户不需要打开终端、复制路径或在退出后执行命令。
+
+如果本机已经装过 Codex Dream Skin，设置器会直接复用已有运行时脚本，即使旧安装缺少完成标记，
+也不会重新下载官方上游 ZIP。用户最多只会经历一次确认和一次自动重启。
 
 设置完成后，两套样式都会出现在 Dream Skin 的“已保存的主题”中。默认使用“功夫女足 · 今日开踢”，
 用户可随时切换到“功夫女足”。
@@ -81,7 +84,7 @@ python3 scripts/validate_theme.py --release
 构建本地设置 ZIP：
 
 ```bash
-python3 scripts/package_release.py --output dist/codex-skin-kungfu-football-0.1.0.zip
+python3 scripts/package_release.py --output dist/codex-skin-kungfu-football-0.1.1.zip
 ```
 
 ## 许可与声明
