@@ -45,6 +45,8 @@ done
 HOME_ROOT="$(cd "$HOME" && pwd -P)" || fail "无法解析 HOME"
 BASE_SWITCH="$HOME_ROOT/.codex/codex-dream-skin-studio/scripts/switch-theme-macos.sh"
 BASE_COMPLETION_MARKER="$HOME_ROOT/Library/Application Support/CodexDreamSkinStudio/theme-backup.json"
+BASE_COMMON="$HOME_ROOT/.codex/codex-dream-skin-studio/scripts/common-macos.sh"
+BASE_START="$HOME_ROOT/.codex/codex-dream-skin-studio/scripts/start-dream-skin-macos.sh"
 
 base_runtime_is_ready() {
   [ -x "$BASE_SWITCH" ] || return 1
@@ -52,6 +54,12 @@ base_runtime_is_ready() {
   [ "$(/usr/bin/plutil -extract schemaVersion raw -o - "$BASE_COMPLETION_MARKER" 2>/dev/null || true)" = "1" ] || return 1
   [ "$(/usr/bin/plutil -extract platform raw -o - "$BASE_COMPLETION_MARKER" 2>/dev/null || true)" = "darwin" ] || return 1
   [ "$(/usr/bin/plutil -extract configPath raw -o - "$BASE_COMPLETION_MARKER" 2>/dev/null || true)" = "$HOME_ROOT/.codex/config.toml" ]
+}
+
+base_runtime_scripts_available() {
+  [ -x "$BASE_SWITCH" ] || return 1
+  [ -f "$BASE_COMMON" ] && [ ! -L "$BASE_COMMON" ] || return 1
+  [ -x "$BASE_START" ] || return 1
 }
 
 codex_is_running() {
@@ -115,14 +123,78 @@ schedule_deferred_setup() {
   printf '%s已准备完成；Codex 将自动重启一次并完成应用，无需执行任何命令。\n' "$PUBLIC_NAME"
 }
 
+schedule_deferred_existing_runtime_setup() {
+  local deferred_root="$HOME_ROOT/Library/Application Support/CodexSkinKungfuFootballSetup"
+  local pending=""
+  local project_copy=""
+  local helper=""
+  local log_path="$HOME_ROOT/Library/Logs/功夫女足 Setup.log"
+  local label="com.mcgfdata.kungfu-football.setup.$$.${RANDOM:-0}"
+  local preset_id=""
+
+  assert_no_symlink_components "$deferred_root"
+  /bin/mkdir -p "$deferred_root" "$HOME_ROOT/Library/Logs"
+  /bin/chmod 700 "$deferred_root"
+  pending="$(/usr/bin/mktemp -d "$deferred_root/pending.XXXXXX")"
+  project_copy="$pending/project"
+  /bin/mkdir -p "$project_copy/assets" "$project_copy/scripts"
+  /bin/cp "$PROJECT_ROOT/assets/kungfu-football-extension.css" "$project_copy/assets/"
+  /bin/cp "$PROJECT_ROOT/assets/icon.jpg" "$project_copy/assets/"
+  /bin/cp "$PROJECT_ROOT/scripts/apply-runtime-extension-macos.sh" \
+    "$PROJECT_ROOT/scripts/install-theme-macos.sh" "$project_copy/scripts/"
+  for preset_id in "${PRESET_IDS[@]}"; do
+    /bin/mkdir -p "$project_copy/presets/$preset_id"
+    /bin/cp "$PROJECT_ROOT/presets/$preset_id/background.jpg" \
+      "$PROJECT_ROOT/presets/$preset_id/theme.json" "$project_copy/presets/$preset_id/"
+  done
+  /bin/cp "$PROJECT_ROOT/scripts/finish-setup-macos.sh" "$pending/"
+  /bin/chmod 700 "$pending" "$project_copy" "$project_copy/assets" "$project_copy/scripts" \
+    "$project_copy/scripts/apply-runtime-extension-macos.sh" \
+    "$project_copy/scripts/install-theme-macos.sh" "$pending/finish-setup-macos.sh"
+  /bin/chmod 600 "$project_copy/assets/kungfu-football-extension.css"
+  /bin/chmod 600 "$project_copy/assets/icon.jpg"
+  for preset_id in "${PRESET_IDS[@]}"; do
+    /bin/chmod 700 "$project_copy/presets/$preset_id"
+    /bin/chmod 600 "$project_copy/presets/$preset_id/background.jpg" \
+      "$project_copy/presets/$preset_id/theme.json"
+  done
+
+  if ! confirm_one_time_restart; then
+    /bin/rm -rf "$pending"
+    printf '已保留%s主题文件，本次没有重启 Codex。\n' "$PUBLIC_NAME"
+    return 1
+  fi
+
+  helper="$pending/finish-setup-macos.sh"
+  /bin/launchctl submit -l "$label" -o "$log_path" -e "$log_path" -- \
+    /usr/bin/env "HOME=$HOME_ROOT" /bin/bash "$helper" --existing-runtime "$pending" "$label"
+  printf '%s已准备完成；Codex 将自动重启一次并完成应用，无需执行任何命令。\n' "$PUBLIC_NAME"
+}
+
 if [ "$DRY_RUN" = "true" ]; then
   printf '会检测基础运行时：%s\n' "$BASE_SWITCH"
   printf '会检测设置完成标记：%s\n' "$BASE_COMPLETION_MARKER"
+  printf '已有运行时脚本时会直接复用，不重新下载官方仓库。\n'
   printf '缺失时会从官方仓库下载：%s\n' "$UPSTREAM_ARCHIVE_URL"
   printf '设置不需要 Git、Python 或额外 Node.js。\n'
   printf '首次设置会在确认后自动重启 Codex 一次，无需退出后执行命令。\n'
   printf '会准备两套样式：%s、%s\n' "${PRESET_IDS[0]}" "${PRESET_IDS[1]}"
   "$PROJECT_ROOT/scripts/finish-setup-macos.sh" --dry-run
+  exit 0
+fi
+
+if ! base_runtime_is_ready && base_runtime_scripts_available; then
+  "$PROJECT_ROOT/scripts/install-theme-macos.sh" --no-apply
+  if [ "$APPLY_NOW" = "true" ]; then
+    if codex_is_running; then
+      schedule_deferred_existing_runtime_setup
+      exit 0
+    fi
+    "$BASE_SWITCH" --id "$DEFAULT_PRESET_ID"
+    exit 0
+  fi
+  "$BASE_SWITCH" --id "$DEFAULT_PRESET_ID" --no-apply
+  printf '两套%s样式已保存，默认样式“功夫女足 · 今日开踢”已设为活动主题；下次从 Codex Dream Skin 启动时生效。\n' "$PUBLIC_NAME"
   exit 0
 fi
 

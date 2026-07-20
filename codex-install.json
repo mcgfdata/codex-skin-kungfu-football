@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "packageType": "codex-dream-skin-theme",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "repository": "https://github.com/mcgfdata/codex-skin-kungfu-football",
   "author": {
     "name": "终端极客",
@@ -79,6 +79,7 @@
     "macos": {
       "detectRuntime": "~/.codex/codex-dream-skin-studio/scripts/switch-theme-macos.sh",
       "detectRuntimeMarker": "~/Library/Application Support/CodexDreamSkinStudio/theme-backup.json",
+      "reuseRuntimeWhenScriptsExist": true,
       "installCommand": "./scripts/install-theme-macos.sh",
       "installOnlyCommand": "./scripts/install-theme-macos.sh --no-apply",
       "fullSetupCommand": "./Setup.command",

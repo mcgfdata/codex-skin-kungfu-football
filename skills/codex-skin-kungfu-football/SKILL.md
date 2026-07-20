@@ -35,10 +35,12 @@ Node.js manually.
 ## macOS
 
 Before an action that may restart Codex, tell the user. Run `Setup.command` from
-the plugin root for normal setup. When the base runtime is missing while Codex is
-open, it presents one native confirmation and delegates completion to `launchd`.
-The background job uses the upstream runtime to close Codex safely, finishes setup,
-saves both layouts, applies the default style, and reopens Codex automatically.
+the plugin root for normal setup. When the base runtime scripts already exist,
+reuse them even if an older install is missing its completion marker. If Codex is
+open without the themed runtime, present one native confirmation and delegate
+completion to `launchd`. The background job closes Codex safely, reuses or
+completes the runtime setup, saves both layouts, applies the default style, and
+reopens Codex automatically.
 Never tell the user to close Codex and then run a command.
 
 Only when the user explicitly asks not to restart, run:
